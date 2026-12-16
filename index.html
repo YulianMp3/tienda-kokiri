@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cool Center - Tienda Kokiri</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Pantalla de Inicio de Sesión / Crear Cuenta -->
+  <section id="pantallaAuth" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="trifuerza-sutil" aria-hidden="true">
+        <span class="tri-arriba">🔺</span>
+        <span class="tri-base">🔺🔺</span>
+      </div>
+      <h1>🌿 Tienda Kokiri</h1>
+      <p class="auth-sub">Elige un personaje o crea tu cuenta para entrar</p>
+
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="tab-btn active">Iniciar Sesión</button>
+        <button type="button" id="tabRegistro" class="tab-btn">Crear Cuenta</button>
+      </div>
+
+      <!-- Formulario Iniciar Sesión -->
+      <form id="formLogin" class="auth-form" novalidate>
+        <label for="loginUsuario">Usuario o correo electrónico</label>
+        <input type="text" id="loginUsuario" placeholder="Ej. link o link@kokiri.hyrule" required />
+
+        <label for="loginPassword">Contraseña</label>
+        <input type="password" id="loginPassword" placeholder="Tu contraseña" required />
+
+        <p id="mensajeAuth" class="mensaje-auth" aria-live="polite"></p>
+        <button type="submit" class="btn-primario">Iniciar Sesión</button>
+
+        <div class="cuentas-demo">
+          <small>
+            Cuentas base: <strong>link</strong> / <code>kokiri123</code> ·
+            <strong>zelda</strong> / <code>trifuerza123</code> ·
+            <strong>saria</strong> / <code>ocarina123</code>
+          </small>
+        </div>
+      </form>
+
+      <!-- Formulario Crear Cuenta -->
+      <form id="formRegistro" class="auth-form oculto" novalidate>
+        <label for="regUsuario">Nombre de usuario</label>
+        <input type="text" id="regUsuario" placeholder="Ej. midna" required />
+
+        <label for="regCorreo">Correo electrónico</label>
+        <input type="email" id="regCorreo" placeholder="Ej. viajero@bosque.com" required />
+
+        <label for="regPassword">Elegir contraseña</label>
+        <input type="password" id="regPassword" placeholder="Mínimo 4 caracteres" required />
+
+        <label for="regConfirmar">Confirmar contraseña</label>
+        <input type="password" id="regConfirmar" placeholder="Repite tu contraseña" required />
+
+        <p id="mensajeRegistro" class="mensaje-auth" aria-live="polite"></p>
+        <button type="submit" class="btn-primario">Crear Cuenta</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Aplicación de la Tienda -->
+  <div id="appTienda" class="oculto">
+    <header class="navbar">
+      <div class="logo">
+        <span>🌿 Cool Center · Tienda Kokiri</span>
+        <span class="emblema-navbar" title="Emblema de la Trifuerza" aria-hidden="true">🔺</span>
+      </div>
+
+      <nav class="nav-principal" aria-label="Secciones principales">
+        <button type="button" id="btnNavInventario" class="nav-link-btn active">📦 Ver inventario</button>
+        <button type="button" id="btnNavContacto" class="nav-link-btn">✉️ Contacto</button>
+      </nav>
+
+      <div class="buscador">
+        <input type="text" id="inputBuscador" placeholder="Buscar producto..." />
+        <button type="button" id="btnBuscar">🔍</button>
+      </div>
+
+      <div class="opciones">
+        <span id="infoUsuarioActivo" class="badge-usuario"></span>
+        <span id="saldoRupias" class="badge-rupias">💰 250 Rupias</span>
+
+        <select id="selectorTienda" class="selector-tienda" aria-label="Elegir tienda">
+          <option value="kokiri">Tienda Kokiri (Link)</option>
+          <option value="hyrule">Mercado Real (Princesa Zelda)</option>
+          <option value="bosque">Puesto del Bosque (Saria)</option>
+          <option value="todas">Todas las tiendas</option>
+        </select>
+
+        <div class="control-musica">
+          <button type="button" id="btnMusica">▶️ Música</button>
+          <input type="range" id="volumen" min="0" max="1" step="0.05" value="0.3" />
+        </div>
+
+        <button type="button" class="btn-carrito" id="btnVerCarrito">🛒 Carrito (0)</button>
+        <button type="button" class="btn-salir" id="btnCerrarSesion">Salir</button>
+      </div>
+    </header>
+
+    <!-- Vista Inventario -->
+    <main id="vistaInventario" class="contenedor">
+      <div class="encabezado-catalogo">
+        <div class="titulo-con-insignia">
+          <span id="insigniaPersonaje" class="insignia-personaje" aria-hidden="true">🗡️</span>
+          <h2 id="tituloTiendaActual">Catálogo de Productos del Bosque</h2>
+        </div>
+
+        <div class="barra-pasillos">
+          <label for="selectorPasillo">Pasillo:</label>
+          <select id="selectorPasillo" class="selector-pasillo" aria-label="Filtrar por pasillo">
+            <option value="todos">Todos los pasillos</option>
+            <option value="Armas y Defensa">⚔️ Armas y Defensa</option>
+            <option value="Salud y Pociones">🧪 Salud y Pociones</option>
+            <option value="Magia y Reliquias">✨ Magia y Reliquias</option>
+            <option value="Bosque y Música">🎶 Bosque y Música</option>
+            <option value="Bolsitas de Rupias">💰 Bolsitas de Rupias</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="catalogoPorPasillos" class="catalogo-pasillos"></div>
+    </main>
+
+    <!-- Vista Contacto -->
+    <section id="vistaContacto" class="contenedor oculto">
+      <div class="contacto-card">
+        <h2>✉️ Contacto — Cool Center (Tienda Kokiri)</h2>
+        <p class="contacto-sub">
+          Solicita más información sobre cualquiera de nuestros artículos o envíanos tus dudas.
+        </p>
+
+        <form id="formContacto" class="auth-form" novalidate>
+          <label for="contactoNombre">Nombre completo</label>
+          <input type="text" id="contactoNombre" placeholder="Ej. Link del Bosque" required />
+
+          <label for="contactoEmail">Correo electrónico</label>
+          <input type="email" id="contactoEmail" placeholder="ejemplo@hyrule.com" required />
+
+          <label for="contactoProducto">Artículo de interés</label>
+          <input type="text" id="contactoProducto" placeholder="Consulta general o selecciona un producto" />
+
+          <label for="contactoMensaje">Mensaje</label>
+          <textarea id="contactoMensaje" rows="4" placeholder="Escribe tu consulta aquí..." required></textarea>
+
+          <p id="mensajeContacto" class="mensaje-auth" aria-live="polite"></p>
+          <div class="acciones-contacto">
+            <button type="submit" class="btn-primario">Enviar solicitud</button>
+            <button type="button" id="btnVolverInventario" class="btn-secundario">Volver al inventario</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Modal Carrito -->
+    <div id="modalCarrito" class="modal">
+      <div class="contenido-modal">
+        <span class="cerrar-modal" id="cerrarCarrito">×</span>
+        <h3>Tu Carrito</h3>
+        <ul id="listaCarritoItems" class="lista-carrito"></ul>
+        <p class="resumen-carrito">
+          Artículos: <strong id="totalArticulos">0</strong> ·
+          Total: <strong id="totalRupias">0 Rupias</strong>
+        </p>
+        <p id="mensajeCompra" class="mensaje-auth exito" aria-live="polite"></p>
+        <div class="acciones-carrito">
+          <button type="button" id="btnFinalizarCompra" class="btn-comprar-todo">Finalizar Compra</button>
+          <button type="button" id="btnVaciarCarrito" class="btn-vaciar">Vaciar Carrito</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Detalles (8+ características y acceso directo a Contacto) -->
+    <div id="modalDetalles" class="modal">
+      <div class="contenido-modal modal-detalles-ancho">
+        <span class="cerrar-modal" id="cerrarDetalles">×</span>
+        <h3 id="tituloModal">Detalles</h3>
+        <p id="pasilloModal" class="etiqueta-pasillo-modal"></p>
+        <p id="descripcionModal"></p>
+        <h4>Ficha técnica (8 características):</h4>
+        <ul class="lista-caracteristicas" id="listaCaracteristicas"></ul>
+        <button type="button" id="btnSolicitarInfoProducto" class="btn-primario">
+          ✉️ Pedir más información en Contacto
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal Cofre Misterioso -->
+    <div id="modalCofre" class="modal">
+      <div class="contenido-modal cofre-modal">
+        <span class="cerrar-modal" id="cerrarCofre">×</span>
+        <h3 id="tituloCofre">🎁 Cofre Misterioso</h3>
+        <div id="iconoPremioCofre" class="icono-cofre-grande">🧰</div>
+        <p id="textoPremioCofre" class="texto-premio-cofre"></p>
+        <p id="detallePremioCofre" class="detalle-premio-cofre"></p>
+        <button type="button" id="btnAbrirOtroCofre" class="btn-primario">Abrir otro (75 Rupias)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
